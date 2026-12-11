@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#102a43" />
+  <title>Office Day Book | Finance Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Office Day Book home">
+        <span class="brand-mark">OD</span>
+        <span><b>Office Day Book</b><small>FINANCE WORKSPACE</small></span>
+      </a>
+      <div class="org-switch">
+        <span class="org-icon">S</span>
+        <span class="org-copy"><b id="orgName">Sarvottam Paints</b><small id="branchName">Head Office · Nepal</small></span>
+        <button class="icon-button" id="orgMenu" aria-label="Switch organization">⌄</button>
+      </div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-item active" data-page="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-item" data-page="daybook"><span>▤</span> Day Book</button>
+        <button class="nav-item" data-page="transactions"><span>↕</span> Transactions</button>
+        <button class="nav-item" data-page="expenses"><span>▧</span> Expenses</button>
+        <button class="nav-item" data-page="advances"><span>◷</span> Staff Advances</button>
+        <button class="nav-item" data-page="reports"><span>▥</span> Reports</button>
+      </nav>
+      <div class="nav-label admin-label">ADMINISTRATION</div>
+      <nav class="nav">
+        <button class="nav-item" data-page="branches"><span>⌂</span> Branches & Departments</button>
+        <button class="nav-item" data-page="users"><span>♙</span> Users & Permissions</button>
+        <button class="nav-item" data-page="audit"><span>◎</span> Audit Trail</button>
+        <button class="nav-item" data-page="settings"><span>⚙</span> Settings</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sync-card"><span class="sync-dot"></span><span><b>Workspace online</b><small>Last synced just now</small></span></div>
+        <div class="profile"><div class="avatar">RB</div><span><b>Rajan Basnet</b><small>Organization Owner</small></span><button class="icon-button" aria-label="Profile menu">···</button></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu icon-button" id="mobileMenu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumbs">Workspace <span>/</span> <b id="breadcrumb">Dashboard</b></div>
+        <div class="top-actions">
+          <div class="online-pill"><i></i> All changes saved</div>
+          <button class="icon-button notification" aria-label="Notifications">♧<em></em></button>
+          <div class="top-avatar">RB</div>
+        </div>
+      </header>
+
+      <section class="page-content">
+        <div class="page-heading">
+          <div><div class="eyebrow">FRIDAY, 11 DECEMBER 2026</div><h1 id="pageTitle">Good morning, Rajan <span>✦</span></h1><p id="pageSubtitle">Here’s what’s happening with your office finances today.</p></div>
+          <div class="heading-actions"><button class="btn btn-light" id="exportBtn">↓ Export</button><button class="btn btn-primary" id="quickAddBtn">＋ New entry</button></div>
+        </div>
+
+        <section class="org-banner">
+          <div class="org-banner-icon">S</div>
+          <div><b>Sarvottam Paints Industries Ltd.</b><span>Head Office <i>•</i> NPR currency <i>•</i> Fiscal year 2026/27</span></div>
+          <button class="banner-link" id="switchOrg">Switch workspace ↗</button>
+        </section>
+
+        <div class="section-row"><div><h2>Financial overview</h2><p>Live position across your selected office</p></div><div class="date-control"><span>◷</span> Today, 11 Dec 2026 <span>⌄</span></div></div>
+        <section class="kpi-grid">
+          <article class="kpi-card"><div class="kpi-top"><span>Cash in hand</span><span class="kpi-icon mint">रु</span></div><strong id="cashKpi">रु 62,500.00</strong><div class="kpi-foot"><span class="trend positive">↗ 8.2%</span><span>vs. last month</span></div></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Bank & digital</span><span class="kpi-icon blue">▤</span></div><strong id="bankKpi">रु 4,82,000.00</strong><div class="kpi-foot"><span class="muted-dot"></span><span>3 linked accounts</span></div></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Received today</span><span class="kpi-icon green">↙</span></div><strong id="receivedKpi">रु 25,000.00</strong><div class="kpi-foot"><span class="trend positive">+ रु 5,000</span><span>from yesterday</span></div></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Spent today</span><span class="kpi-icon orange">↗</span></div><strong id="spentKpi">रु 12,500.00</strong><div class="kpi-foot"><span class="trend negative">− 4.5%</span><span>vs. yesterday</span></div></article>
+          <article class="kpi-card"><div class="kpi-top"><span>Pending advances</span><span class="kpi-icon violet">◷</span></div><strong id="advanceKpi">रु 38,000.00</strong><div class="kpi-foot"><span class="warning-dot"></span><span>4 settlements due</span></div></article>
+        </section>
+
+        <section class="content-grid">
+          <article class="panel cashflow-panel">
+            <div class="panel-heading"><div><h2>Cash flow</h2><p>Income vs. expenses over the last 7 days</p></div><select id="chartRange" aria-label="Chart range"><option>Last 7 days</option><option>Last 30 days</option></select></div>
+            <div class="chart-legend"><span><i class="legend-income"></i> Money received</span><span><i class="legend-expense"></i> Expenses</span></div>
+            <div class="chart" aria-label="Cash flow bar chart">
+              <div class="y-labels"><span>40k</span><span>30k</span><span>20k</span><span>10k</span><span>0</span></div>
+              <div class="chart-area">
+                <div class="grid-lines"><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="bars">
+                  <div class="bar-group"><div class="bar income" style="height:74%"></div><div class="bar expense" style="height:42%"></div><small>Mon</small></div>
+                  <div class="bar-group"><div class="bar income" style="height:55%"></div><div class="bar expense" style="height:34%"></div><small>Tue</small></div>
+                  <div class="bar-group"><div class="bar income" style="height:83%"></div><div class="bar expense" style="height:48%"></div><small>Wed</small></div>
+                  <div class="bar-group"><div class="bar income" style="height:61%"></div><div class="bar expense" style="height:29%"></div><small>Thu</small></div>
+                  <div class="bar-group"><div class="bar income" style="height:92%"></div><div class="bar expense" style="height:40%"></div><small>Fri</small></div>
+                  <div class="bar-group"><div class="bar income" style="height:46%"></div><div class="bar expense" style="height:32%"></div><small>Sat</small></div>
+                  <div class="bar-group"><div class="bar income" style="height:67%"></div><div class="bar expense" style="height:51%"></div><small>Sun</small></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel category-panel">
+            <div class="panel-heading"><div><h2>Expense breakdown</h2><p>By category this month</p></div><button class="more-button" aria-label="More options">···</button></div>
+            <div class="donut-wrap"><div class="donut"><div><strong>रु 1.8L</strong><small>Total spend</small></div></div></div>
+            <div class="category-list">
+              <div><i class="cat-dot cat-one"></i><span>Travel & fuel</span><b>32%</b></div>
+              <div><i class="cat-dot cat-two"></i><span>Office supplies</span><b>26%</b></div>
+              <div><i class="cat-dot cat-three"></i><span>Utilities</span><b>21%</b></div>
+              <div><i class="cat-dot cat-four"></i><span>Tea & snacks</span><b>13%</b></div>
+              <div><i class="cat-dot cat-five"></i><span>Others</span><b>8%</b></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel transactions-panel">
+          <div class="panel-heading transaction-heading"><div><h2>Recent transactions</h2><p>Your latest money movement across this office</p></div><button class="text-button" data-page-link="transactions">View all transactions →</button></div>
+          <div class="table-tools"><div class="search-box"><span>⌕</span><input id="searchInput" placeholder="Search transactions..." /></div><div class="filter-tools"><select id="typeFilter"><option value="all">All types</option><option value="Income">Income</option><option value="Expense">Expense</option><option value="Advance">Advance</option></select><button class="btn btn-light btn-sm" id="filterBtn">☷ Filters</button></div></div>
+          <div class="table-scroll"><table><thead><tr><th>TRANSACTION</th><th>DATE</th><th>CATEGORY</th><th>PAYMENT MODE</th><th>AMOUNT</th><th>STATUS</th><th></th></tr></thead><tbody id="transactionRows">
+            <tr data-type="Expense"><td><div class="transaction-name"><span class="tx-icon expense-icon">↗</span><span><b>Office stationery</b><small>TRX-2026-0148 · Paid to Himalayan Traders</small></span></div></td><td>11 Dec 2026</td><td>Office supplies</td><td><span class="mode-pill">Cash</span></td><td class="amount negative-amount">− रु 3,500.00</td><td><span class="status status-approved">Posted</span></td><td><button class="row-menu">···</button></td></tr>
+            <tr data-type="Income"><td><div class="transaction-name"><span class="tx-icon income-icon">↙</span><span><b>Petty cash received</b><small>TRX-2026-0147 · From management</small></span></div></td><td>11 Dec 2026</td><td>Cash received</td><td><span class="mode-pill">Bank</span></td><td class="amount positive-amount">+ रु 25,000.00</td><td><span class="status status-approved">Posted</span></td><td><button class="row-menu">···</button></td></tr>
+            <tr data-type="Expense"><td><div class="transaction-name"><span class="tx-icon expense-icon">↗</span><span><b>Team refreshments</b><small>TRX-2026-0146 · Paid to Fresh Mart</small></span></div></td><td>11 Dec 2026</td><td>Tea & snacks</td><td><span class="mode-pill">QR / Fonepay</span></td><td class="amount negative-amount">− रु 2,000.00</td><td><span class="status status-pending">Pending</span></td><td><button class="row-menu">···</button></td></tr>
+            <tr data-type="Advance"><td><div class="transaction-name"><span class="tx-icon advance-icon">◷</span><span><b>Staff advance · S. Thapa</b><small>TRX-2026-0145 · Field purchase</small></span></div></td><td>10 Dec 2026</td><td>Staff advance</td><td><span class="mode-pill">Cash</span></td><td class="amount negative-amount">− रु 7,000.00</td><td><span class="status status-approved">Posted</span></td><td><button class="row-menu">···</button></td></tr>
+          </tbody></table></div>
+          <div class="table-footer"><span id="rowCount">Showing 4 of 128 transactions</span><div><button class="pagination-btn" disabled>←</button><button class="pagination-btn current">1</button><button class="pagination-btn">2</button><button class="pagination-btn">3</button><button class="pagination-btn">→</button></div></div>
+        </section>
+        <footer class="footer"><span>© 2026 Office Day Book</span><span>Secure workspace <i>•</i> NPR (रु) <i>•</i> English</span></footer>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="entryModal" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><div><div class="eyebrow">NEW TRANSACTION</div><h2 id="modalTitle">Add an entry</h2></div><button class="icon-button" id="closeModal" aria-label="Close">✕</button></div>
+      <form id="entryForm">
+        <div class="form-grid">
+          <label>Entry type<select id="entryType"><option>Expense</option><option>Income</option><option>Advance</option></select></label>
+          <label>Amount (NPR)<input id="entryAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required /></label>
+          <label>Date<input id="entryDate" type="date" value="2026-12-11" required /></label>
+          <label>Payment mode<select id="entryMode"><option>Cash</option><option>Bank</option><option>QR / Fonepay</option><option>eSewa</option><option>Khalti</option></select></label>
+          <label>Category<select id="entryCategory"><option>Office supplies</option><option>Travel & fuel</option><option>Tea & snacks</option><option>Utilities</option><option>Rent</option><option>Maintenance</option><option>Cash received</option><option>Staff advance</option><option>Miscellaneous</option></select></label>
+          <label>Paid to / Received from<input id="entryParty" placeholder="Vendor or person" /></label>
+          <label class="full-field">Remarks<input id="entryRemarks" placeholder="Add a short description..." /></label>
+          <label class="full-field upload-box">Receipt attachment <input id="entryReceipt" type="file" accept="image/*,.pdf" /><small>Attach a bill or receipt (image/PDF). Demo stores the filename only.</small></label>
+        </div>
+        <div class="form-note"><span>ⓘ</span> This demo adds the entry to this browser session only. Connect the secure backend before recording real accounts.</div>
+        <div class="modal-actions"><button type="button" class="btn btn-light" id="cancelModal">Cancel</button><button type="submit" class="btn btn-primary">Save entry</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
